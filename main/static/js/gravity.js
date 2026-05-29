@@ -22,6 +22,21 @@ if (gravityToggle) {
     });
 }
 
+function resizeCanvas() {
+    const container = canvas.parentElement;
+    const maxWidth = container.clientWidth - 20;
+    if (window.innerWidth < 768) {
+        canvas.style.width = '100%';
+        canvas.style.height = 'auto';
+    } else {
+        canvas.style.width = 'auto';
+        canvas.style.height = 'auto';
+    }
+}
+
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
 // Получить значение массы из поля ввода (если пусто - вернуть null)
 function getCustomMass() {
     const input = document.getElementById('customMass');

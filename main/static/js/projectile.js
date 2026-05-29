@@ -39,6 +39,21 @@
         const massSlider = document.getElementById('massSlider');
         const airSlider = document.getElementById('airSlider');
         
+function resizeCanvas() {
+    const container = canvas.parentElement;
+    const maxWidth = container.clientWidth - 20;
+    if (window.innerWidth < 768) {
+        canvas.style.width = '100%';
+        canvas.style.height = 'auto';
+    } else {
+        canvas.style.width = 'auto';
+        canvas.style.height = 'auto';
+    }
+}
+
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
         // Обновление параметров
 function updateParameters() {
     angle = parseFloat(angleSlider.value);

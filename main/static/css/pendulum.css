@@ -129,3 +129,53 @@
     margin: 5px 0;
     line-height: 1.4;
 }
+
+/* Для телефонов (ширина до 768px) */
+@media (max-width: 768px) {
+    .container, .main-content {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .sidebar, .controls-panel, .panel {
+        width: 100%;
+        max-width: 100%;
+    }
+    
+    canvas {
+        width: 100%;
+        height: auto;
+        max-width: 100%;
+    }
+    
+    .back-button {
+        font-size: 12px;
+        padding: 6px 12px;
+        top: 10px;
+        left: 10px;
+    }
+    
+    button {
+        padding: 8px;
+        font-size: 14px;
+    }
+    
+    .param-control label, .stats p {
+        font-size: 12px;
+    }
+}
+
+/* Для очень маленьких экранов (до 480px) */
+@media (max-width: 480px) {
+    h1, h2 {
+        font-size: 20px;
+    }
+    
+    .physics-info li {
+        font-size: 10px;
+    }
+    
+    .result {
+        font-size: 12px;
+    }
+}
