@@ -1,0 +1,35 @@
+[
+    {
+        "model": "main.scenario",
+        "pk": 1,
+        "fields": {
+            "title": "Гравитация и столкновения",
+            "description": "Падение объектов, упругие столкновения, сохранение импульса.",
+            "url": "/gravity/",
+            "icon": "⚡",
+            "order": 1
+        }
+    },
+    {
+        "model": "main.scenario",
+        "pk": 2,
+        "fields": {
+            "title": "Маятник",
+            "description": "Колебания маятника, зависимость от длины и затухание.",
+            "url": "/pendulum/",
+            "icon": "🕰️",
+            "order": 2
+        }
+    },
+    {
+        "model": "main.scenario",
+        "pk": 3,
+        "fields": {
+            "title": "Баллистика",
+            "description": "Движение снаряда, угол, скорость, траектория.",
+            "url": "/projectile/",
+            "icon": "🎯",
+            "order": 3
+        }
+    }
+]

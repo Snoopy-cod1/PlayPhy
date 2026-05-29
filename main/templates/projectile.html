@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Баллистика - Движение снаряда</title>
+    <link rel="stylesheet" href="{% static 'css/projectile.css' %}">
+</head>
+<body>
+    <div style="position: fixed; top: 20px; left: 20px; z-index: 100;">
+    <a href="/choose/" style="
+        display: inline-block;
+        background: rgba(255,255,255,0.9);
+        color: #2c3e50;
+        padding: 10px 20px;
+        border-radius: 25px;
+        text-decoration: none;
+        font-weight: bold;
+        font-family: 'Segoe UI', sans-serif;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    ">
+        ← К выбору симуляций
+    </a>
+</div>
+    <div class="container">
+        <h1>Баллистика - Движение снаряда</h1>
+        
+        <div class="main-content">
+            <div class="controls-panel">
+                <h3>Настройки</h3>
+                
+                <div class="param-control">
+                    <label>Угол: <span id="angleValue">45</span>°</label>
+                    <input type="range" id="angleSlider" min="0" max="90" step="1" value="45">
+                </div>
+
+                <div class="param-control">
+                    <label>Скорость: <span id="speedValue">30</span> м/с</label>
+                    <input type="range" id="speedSlider" min="15" max="80" step="1" value="30">
+                </div>
+
+                <div class="param-control">
+                    <label>Масса: <span id="massValue">1.0</span> кг</label>
+                    <input type="range" id="massSlider" min="0.5" max="5" step="0.1" value="1.0">
+                </div>
+
+                <div class="param-control">
+                    <label>Сопротивление: <span id="airValue">0.00</span></label>
+                    <input type="range" id="airSlider" min="0" max="0.03" step="0.001" value="0">
+                </div>
+
+                <div class="buttons">
+                    <button onclick="shoot()">Выстрелить</button>
+                    <button onclick="reset()">Сброс</button>
+                    <button onclick="toggleTrajectory()">Показать траекторию</button>
+                </div>
+                <div class="physics-info">
+                <h3>Что изучаем:</h3>
+                <ul>
+                    <li>Дальность полёта: L = v²·sin(2α)/g</li>
+                    <li>Траектория — парабола: y = x·tgα - g·x²/(2v²·cos²α)</li>
+                    <li>Время полёта: t = 2v·sinα/g</li>
+                </ul>
+            </div>
+            </div>
+
+            <div>
+                <canvas id="projectileCanvas" width="1000" height="600"></canvas>
+                <div class="info">
+                    💡 Нажмите "Выстрелить" или кликните по полю для выстрела в точку клика
+                </div>
+                <div class="result" id="result">
+                    🎯 Дальность: -- м | Время полёта: -- с | Макс. высота: -- м
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="{% static 'js/logger.js' %}"></script>
+    <script src="{% static 'js/projectile.js' %}"></script> 
+</body>
+</html>

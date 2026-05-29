@@ -1,0 +1,74 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Маятник - Физическая симуляция</title>
+    <link rel="stylesheet" href="{% static 'css/pendulum.css' %}">
+</head>
+<body>
+    <div style="position: fixed; top: 20px; left: 20px; z-index: 100;">
+    <a href="/choose/" style="
+        display: inline-block;
+        background: rgba(255,255,255,0.9);
+        color: #1e3c72;
+        padding: 10px 20px;
+        border-radius: 25px;
+        text-decoration: none;
+        font-weight: bold;
+        font-family: 'Segoe UI', sans-serif;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    ">
+        ← К выбору симуляций
+    </a>
+</div>
+    <div class="container">
+        <h1>Маятник</h1>
+        
+        <div class="main-content">
+            <div class="controls-panel">
+                <h3>Настройки</h3>
+                
+                <div class="param-control">
+                    <label>Длина нити: <span id="lengthValue">2.0</span> м</label>
+                    <input type="range" id="lengthSlider" min="0.5" max="3.5" step="0.05" value="2.0">
+                </div>
+
+                <div class="param-control">
+                    <label>Масса груза: <span id="massValue">1.0</span> кг</label>
+                    <input type="range" id="massSlider" min="0.5" max="3" step="0.1" value="1.0">
+                </div>
+
+                <div class="param-control">
+                    <label>Затухание: <span id="dampingValue">0.002</span></label>
+                    <input type="range" id="dampingSlider" min="0" max="0.01" step="0.0005" value="0.002">
+                </div>
+
+                <div class="buttons">
+                    <button onclick="resetPendulum()">Сбросить</button>
+                    <button onclick="togglePause()">Пауза</button>
+                    <button onclick="giveImpulse()">Толчок</button>
+                </div>
+                <div class="physics-info">
+                    <h3>Что изучаем:</h3>
+                    <ul>
+                        <li>Период колебаний: T = 2π·√(L/g)</li>
+                        <li>Период не зависит от массы груза</li>
+                        <li>Закон сохранения энергии: mgL(1-cosθ) = mv²/2</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div>
+                <canvas id="pendulumCanvas" width="700" height="500"></canvas>
+                <div class="info">
+                    💡 Перетащите грузик мышкой | Меняйте параметры в реальном времени
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="{% static 'js/logger.js' %}"></script>
+    <script src="{% static 'js/pendulum.js' %}"></script> 
+</body>
+</html>
