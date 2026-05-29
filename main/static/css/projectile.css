@@ -137,52 +137,71 @@
     line-height: 1.4;
 }
 
-/* Для телефонов (ширина до 768px) */
 @media (max-width: 768px) {
-    .container, .main-content {
+    .main-content {
         flex-direction: column;
         align-items: center;
     }
     
-    .sidebar, .controls-panel, .panel {
+    .controls-panel {
         width: 100%;
         max-width: 100%;
+        order: 2;
+        margin-top: 15px;
     }
     
     canvas {
-        width: 100%;
-        height: auto;
+        width: 100% !important;
+        height: auto !important;
         max-width: 100%;
     }
     
-    .back-button {
-        font-size: 12px;
-        padding: 6px 12px;
-        top: 10px;
-        left: 10px;
-    }
-    
-    button {
-        padding: 8px;
-        font-size: 14px;
-    }
-    
-    .param-control label, .stats p {
+    .buttons button {
+        padding: 8px 12px;
         font-size: 12px;
     }
-}
-
-/* Для очень маленьких экранов (до 480px) */
-@media (max-width: 480px) {
-    h1, h2 {
-        font-size: 20px;
-    }
     
-    .physics-info li {
-        font-size: 10px;
+    .param-control label {
+        font-size: 12px;
     }
     
     .result {
         font-size: 12px;
+        padding: 8px;
+    }
+    
+    .info {
+        font-size: 11px;
+    }
+    
+    .back-button {
+        top: 10px;
+        left: 10px;
+        font-size: 10px;
+        padding: 5px 10px;
+    }
+    
+    h1 {
+        font-size: 20px;
+        margin-top: 35px;
+    }
+}
+
+@media (max-width: 480px) {
+    .buttons button {
+        font-size: 11px;
+        padding: 6px 10px;
+    }
+    
+    .param-control label {
+        font-size: 11px;
+    }
+    
+    .result {
+        font-size: 11px;
+    }
+    
+    .info {
+        font-size: 10px;
     }
 }

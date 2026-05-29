@@ -39,15 +39,21 @@
         const massSlider = document.getElementById('massSlider');
         const airSlider = document.getElementById('airSlider');
         
+// Адаптивный размер canvas
 function resizeCanvas() {
     const container = canvas.parentElement;
     const maxWidth = container.clientWidth - 20;
     if (window.innerWidth < 768) {
         canvas.style.width = '100%';
         canvas.style.height = 'auto';
+        // Меняем внутренние размеры для пропорций
+        canvas.width = window.innerWidth - 40;
+        canvas.height = (canvas.width * 600) / 1000;
     } else {
-        canvas.style.width = 'auto';
-        canvas.style.height = 'auto';
+        canvas.style.width = '';
+        canvas.style.height = '';
+        canvas.width = 1000;
+        canvas.height = 600;
     }
 }
 
